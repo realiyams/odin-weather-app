@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+</head>
+
+<body>
+  <div class="app card">
+    <header>
+      <div>
+        <h1>Weather App</h1>
+        <div class="badge">Visual Crossing ⨯ Giphy</div>
+      </div>
+      <div class="controls">
+        <input id="locationInput" type="text" placeholder="Type city or lat,lon — e.g., Bandung or -6.9,107.6" />
+        <button id="geoBtn" title="Use my location">Use My Location</button>
+        <div class="units">
+          <label for="unitSelect">Units</label>
+          <select id="unitSelect">
+            <option value="metric">Metric (°C)</option>
+            <option value="us">US (°F)</option>
+          </select>
+          <button id="fetchBtn" class="accent">Check Weather</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="row" style="padding: 12px 18px 0;">
+      <div class="loading" id="loading">
+        <div class="spinner"></div><span>Loading data…</span>
+      </div>
+      <div id="error" class="error" role="alert" style="margin-left:auto"></div>
+    </div>
+
+    <main>
+      <section class="panel" id="weatherPanel">
+        <p class="title">Current Weather</p>
+        <div class="row">
+          <h2 id="place" style="margin:0">—</h2><span class="chip" id="observed">—</span>
+        </div>
+        <div class="big" id="temp">—</div>
+        <p class="desc" id="summary">Type a location above and click “Check Weather”.</p>
+        <div class="grid">
+          <div class="kv"><b>Condition</b><span id="conditions">—</span></div>
+          <div class="kv"><b>Feels Like</b><span id="feelslike">—</span></div>
+          <div class="kv"><b>Wind</b><span id="wind">—</span></div>
+          <div class="kv"><b>Humidity</b><span id="humidity">—</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <p class="title">Vibe GIF</p>
+        <div class="gifwrap" id="gifWrap">
+          <div class="muted">GIF will appear here</div>
+        </div>
+        <p class="muted" id="gifCaption" style="margin-top:8px; text-align:center;">—</p>
+      </section>
+    </main>
+
+    <div class="foot">
+      <!-- <span>Tip: Save your API keys in a .env file on the server/proxy for production. This example uses client-side for
+        easier testing.</span> -->
+    </div>
+  </div>
+
+</body>
+
+</html>
